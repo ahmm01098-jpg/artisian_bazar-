@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#ffffff"/>
+  <rect x="40" y="40" width="720" height="420" rx="18" fill="#f8fafc" stroke="#e6eef8"/>
+  <g transform="translate(120,120)">
+    <rect x="0" y="0" width="320" height="220" rx="16" fill="#f3f4f6"/>
+    <text x="0" y="270" font-size="24" font-family="Arial" fill="#0b1b3a"> Modern Lounge Chair </text>
+    <text x="0" y="308" font-size="20" fill="#0d6efd">$129</text>
+  </g>
+</svg>

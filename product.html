@@ -1,0 +1,54 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"/><title>تفاصيل المنتج - Artisian Bazzar</title><link rel="stylesheet" href="styles.css"></head><body class="page-enter page-enter-active"><header class="header container">
+  <a href="index.html" class="logo" data-nav><img src="assets/logo.svg" alt="logo"/><strong>Artisian Bazzar</strong></a>
+  <nav class="nav">
+    <a href="index.html" data-nav>الرئيسية</a>
+    <a href="products.html" data-nav>المنتجات</a>
+    <a href="about.html" data-nav>عن المتجر</a>
+    <a href="cart.html" data-nav>عربة (<span id="cart-count">0</span>)</a>
+  </nav>
+</header><main class="container">
+  <div class="product-detail">
+    <div>
+      <div class="gallery">
+        <div class="gallery-main"><img src="assets/chair1.svg" alt="main image"></div>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <img class="thumb" data-src="assets/chair1.svg" src="assets/chair1.svg" style="width:70px; height:70px; object-fit:cover; border-radius:8px; cursor:pointer"/>
+          <img class="thumb" data-src="assets/chair2.svg" src="assets/chair2.svg" style="width:70px; height:70px; object-fit:cover; border-radius:8px; cursor:pointer"/>
+          <img class="thumb" data-src="assets/chair3.svg" src="assets/chair3.svg" style="width:70px; height:70px; object-fit:cover; border-radius:8px; cursor:pointer"/>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h2 id="p-title">عنوان المنتج</h2>
+      <p id="p-desc" class="muted">وصف المنتج سيظهر هنا بناءً على المعرف.</p>
+      <div class="price" id="p-price">$0</div>
+      <div style="margin-top:12px"><button class="add-cart" data-id="" data-title="" data-price="">Add to cart</button></div>
+    </div>
+  </div>
+  <script>
+  const PRODUCTS = {
+    '1': {id:'1', title: 'Modern Lounge Chair', price: 129, img: 'assets/chair1.svg', desc: 'كرسي أنيق عالي الجودة.'},
+    '2': {id:'2', title: 'Wooden Dining Chair', price: 149, img: 'assets/chair2.svg', desc: 'كرسي أنيق عالي الجودة.'},
+    '3': {id:'3', title: 'Mid-century Armchair', price: 199, img: 'assets/chair3.svg', desc: 'كرسي أنيق عالي الجودة.'},
+    '4': {id:'4', title: 'Minimalist Leather Chair', price: 249, img: 'assets/chair4.svg', desc: 'كرسي أنيق عالي الجودة.'},
+    '5': {id:'5', title: 'Rattan Chair', price: 179, img: 'assets/chair5.svg', desc: 'كرسي أنيق عالي الجودة.'},
+    '6': {id:'6', title: 'Velvet Accent Chair', price: 299, img: 'assets/chair6.svg', desc: 'كرسي أنيق عالي الجودة.'},
+    '7': {id:'7', title: 'Office Ergonomic Chair', price: 349, img: 'assets/chair7.svg', desc: 'كرسي أنيق عالي الجودة.'},
+    '8': {id:'8', title: 'Bistro Folding Chair', price: 119, img: 'assets/chair8.svg', desc: 'كرسي أنيق عالي الجودة.'},
+
+  };
+  const qp = new URLSearchParams(location.search);
+  const id = qp.get('id') || '1';
+  const p = PRODUCTS[id] || {title:'منتج غير معروف', price:0, img:'assets/chair1.svg', desc:'لا يوجد وصف.'};
+  document.getElementById('p-title').textContent = p.title;
+  document.getElementById('p-price').textContent = '$' + p.price.toFixed(2);
+  document.getElementById('p-desc').textContent = p.desc;
+  document.querySelector('.gallery-main img').src = p.img;
+  const thumbs = document.querySelectorAll('.thumb');
+  thumbs.forEach((t,i)=>{ t.dataset.src = 'assets/chair' + ((i%8)+1) + '.svg'; t.src = t.dataset.src; });
+  const addBtn = document.querySelector('.add-cart');
+  addBtn.dataset.id = p.id;
+  addBtn.dataset.title = p.title;
+  addBtn.dataset.price = p.price;
+  </script>
+<footer class="footer container"><small>© Artisian Bazzar • Static demo — جاهز للرفع على GitHub Pages</small></footer><script src="script.js"></script></body></html>
